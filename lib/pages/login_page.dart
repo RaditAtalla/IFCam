@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ifcam/data/dummy_data.dart';
 import 'main_shell.dart';
 
 class LoginPage extends StatefulWidget {
@@ -10,8 +11,12 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   bool passwordHidden = true;
+  final formKey = GlobalKey<FormState>();
+  final emailCtrl = TextEditingController();
+  final passwordCtrl = TextEditingController();
 
   void login(BuildContext context) {
+    if (!formKey.currentState!.validate()) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const MainShell()),
@@ -45,83 +50,117 @@ class _LoginPageState extends State<LoginPage> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Akun email',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(
-                          Icons.alternate_email_outlined,
-                          color: Colors.blueGrey,
-                        ),
-                        hintText: 'asprak@iflab.ac.id',
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide.none,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        filled: true,
-                        fillColor: const Color(0xFFEFEFFF),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Akun email',
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Password',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      obscureText: passwordHidden,
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(
-                          Icons.lock_outline,
-                          color: Colors.blueGrey,
-                        ),
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              passwordHidden = !passwordHidden;
-                            });
-                          },
-                          icon: Icon(
-                            passwordHidden
-                                ? Icons.visibility
-                                : Icons.visibility_off,
+                      const SizedBox(height: 10),
+                      TextFormField(
+                        controller: emailCtrl,
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return "Harap masukkan email";
+                          }
+
+                          var account = findUserByEmail(value);
+                          if (account == null) {
+                            return "Email tidak ditemukan";
+                          }
+
+                          return null;
+                        },
+
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(
+                            Icons.alternate_email_outlined,
                             color: Colors.blueGrey,
                           ),
-                        ),
-                        hintText: '********',
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide.none,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        filled: true,
-                        fillColor: const Color(0xFFEFEFFF),
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    FilledButton(
-                      onPressed: () => login(context),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF1E40AF),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        minimumSize: const Size.fromHeight(60),
-                      ),
-                      child: const Text(
-                        'Login',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          hintText: 'asprak@iflab.ac.id',
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          filled: true,
+                          fillColor: const Color(0xFFEFEFFF),
                         ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 20),
+                      const Text(
+                        'Password',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 10),
+                      TextFormField(
+                        controller: passwordCtrl,
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return "Harap masukkan password";
+                          }
+
+                          var account = findUserByEmail(emailCtrl.text);
+                          if (account == null) {
+                            return null;
+                          }
+
+                          if (account.password != value) {
+                            return "Password salah";
+                          }
+
+                          return null;
+                        },
+                        obscureText: passwordHidden,
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(
+                            Icons.lock_outline,
+                            color: Colors.blueGrey,
+                          ),
+                          suffixIcon: IconButton(
+                            onPressed: () {
+                              setState(() {
+                                passwordHidden = !passwordHidden;
+                              });
+                            },
+                            icon: Icon(
+                              passwordHidden
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.blueGrey,
+                            ),
+                          ),
+                          hintText: '********',
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          filled: true,
+                          fillColor: const Color(0xFFEFEFFF),
+                        ),
+                      ),
+                      const SizedBox(height: 40),
+                      FilledButton(
+                        onPressed: () => login(context),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF1E40AF),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          minimumSize: const Size.fromHeight(60),
+                        ),
+                        child: const Text(
+                          'Login',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 40),

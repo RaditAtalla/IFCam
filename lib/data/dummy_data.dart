@@ -1,3 +1,5 @@
+import 'package:ifcam/models/user.dart';
+
 import '../models/attendance.dart';
 import '../models/schedule.dart';
 import '../models/shift.dart';
@@ -9,6 +11,29 @@ const bool dummyInsideArea = true;
 const int dummyDistanceMeter = 12;
 
 DateTime getNow() => DateTime(2026, 11, 5, 7, 30);
+
+final List<User> dummyAccounts = [
+  User(
+    fullName: 'Raditya Atallahasyrif Rachmadie',
+    nim: "103022430007",
+    email: "radit@mail.com",
+    phoneNum: "081262156159",
+    code: "RAR",
+    password: "qwerty",
+    profilePicture: "/img/radit_tani.jpg",
+    role: "Asprak",
+  ),
+  User(
+    fullName: 'Petrus Brammonsas Agustino',
+    nim: "103022400123",
+    email: "petrus@mail.com",
+    phoneNum: "0812345678",
+    code: "PBA",
+    password: "qwerty",
+    profilePicture: "/img/radit_tani.jpg",
+    role: "Asprak",
+  ),
+];
 
 final List<Schedule> dummySchedules = [
   Schedule(
@@ -94,6 +119,13 @@ Schedule getScheduleById(String id) {
 Attendance? findAttendanceBySchedule(String scheduleId) {
   for (final a in dummyAttendances) {
     if (a.scheduleId == scheduleId) return a;
+  }
+  return null;
+}
+
+User? findUserByEmail(String email) {
+  for (final account in dummyAccounts) {
+    if (account.email == email.trim()) return account;
   }
   return null;
 }
