@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:ifcam/controllers/auth_controller.dart';
 import 'package:ifcam/data/dummy_data.dart';
-import 'main_shell.dart';
+import 'package:get/get.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -10,18 +11,13 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  bool passwordHidden = true;
+  final controller = Get.find<AuthController>();
+
   final formKey = GlobalKey<FormState>();
   final emailCtrl = TextEditingController();
   final passwordCtrl = TextEditingController();
 
-  void login(BuildContext context) {
-    if (!formKey.currentState!.validate()) return;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const MainShell()),
-    );
-  }
+  bool passwordHidden = true;
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +139,12 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       const SizedBox(height: 40),
                       FilledButton(
-                        onPressed: () => login(context),
+                        onPressed: () => controller.login(
+                          context,
+                          formKey,
+                          emailCtrl.text.trim(),
+                          passwordCtrl.text.trim(),
+                        ),
                         style: FilledButton.styleFrom(
                           backgroundColor: const Color(0xFF1E40AF),
                           shape: RoundedRectangleBorder(

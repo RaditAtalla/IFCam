@@ -8,8 +8,8 @@ class User {
   final String phoneNum;
   final String code;
   final String password;
-  final String profilePicture;
   final String role;
+  String? profilePicture;
   List<Attendance>? attendaces;
   List<Schedule>? schedules;
 
@@ -20,7 +20,26 @@ class User {
     required this.phoneNum,
     required this.code,
     required this.password,
-    required this.profilePicture,
     required this.role,
+    this.profilePicture,
   });
+
+  User copyWith({
+    String? fullName,
+    String? nim,
+    String? email,
+    String? phoneNum,
+    String? profilePicture,
+  }) {
+    return User(
+      fullName: fullName ?? this.fullName,
+      nim: nim ?? this.nim,
+      email: email ?? this.email,
+      phoneNum: phoneNum ?? this.phoneNum,
+      code: code,
+      password: password,
+      role: role,
+      profilePicture: profilePicture ?? this.profilePicture,
+    );
+  }
 }

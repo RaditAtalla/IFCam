@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:ifcam/controllers/auth_controller.dart';
 import '../data/dummy_data.dart';
 import '../models/schedule.dart';
 import '../utils/format.dart';
 import 'detail_page.dart';
+import 'package:get/get.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  HomePage({super.key});
+
+  final controller = Get.find<AuthController>();
 
   @override
   Widget build(BuildContext context) {
@@ -18,34 +22,41 @@ class HomePage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          Row(
-            children: [
-              const CircleAvatar(
-                radius: 28,
-                backgroundColor: Color(0xFF1E40AF),
-                backgroundImage: AssetImage("/img/radit_tani.jpg"),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Text(
-                      'Halo, $currentUserName!',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      'Asisten Praktikum IFLAB',
-                      style: TextStyle(color: Colors.blueGrey),
-                    ),
-                  ],
+          Obx(() {
+            final user = controller.user.value;
+            if (user == null) return SizedBox();
+
+            return Row(
+              children: [
+                CircleAvatar(
+                  radius: 28,
+                  backgroundColor: Color(0xFF1E40AF),
+                  backgroundImage: user.profilePicture == null
+                      ? null
+                      : AssetImage(user.profilePicture!),
                 ),
-              ),
-            ],
-          ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Halo, ${user.fullName}!',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        '${user.role} IFLAB',
+                        style: TextStyle(color: Colors.blueGrey),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          }),
           const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -20,8 +20,8 @@ final List<User> dummyAccounts = [
     phoneNum: "081262156159",
     code: "RAR",
     password: "qwerty",
-    profilePicture: "/img/radit_tani.jpg",
-    role: "Asprak",
+    role: "Asisten Laboratorium",
+    profilePicture: "assets/img/radit_tani.jpg",
   ),
   User(
     fullName: 'Petrus Brammonsas Agustino',
@@ -30,8 +30,8 @@ final List<User> dummyAccounts = [
     phoneNum: "0812345678",
     code: "PBA",
     password: "qwerty",
-    profilePicture: "/img/radit_tani.jpg",
-    role: "Asprak",
+    role: "Asisten Praktikum",
+    profilePicture: "assets/img/radit_tani.jpg",
   ),
 ];
 
